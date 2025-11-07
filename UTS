@@ -1,0 +1,253 @@
+Main.dart
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const LerenSedhelaApp());
+}
+
+class LerenSedhelaApp extends StatelessWidget {
+  const LerenSedhelaApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Leren Sedhela',
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF6F1EB),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFA3B18A),
+          primary: const Color(0xFFA3B18A),
+          secondary: const Color(0xFFE07A5F),
+        ),
+        textTheme: const TextTheme(
+          bodyLarge: TextStyle(fontFamily: 'Poppins'),
+          bodyMedium: TextStyle(fontFamily: 'Poppins'),
+        ),
+      ),
+      home: const SplashScreen(),
+    );
+  }
+}
+
+class SplashScreen extends StatelessWidget {
+  const SplashScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFA3B18A),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              'Leren Sedhela',
+              style: TextStyle(
+                fontSize: 36,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+                letterSpacing: 1.5,
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'Sedhela wae, ra popo 🌿',
+              style: TextStyle(
+                fontSize: 18,
+                color: Colors.white70,
+                fontStyle: FontStyle.italic,
+              ),
+            ),
+            const SizedBox(height: 40),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (_) => const HomePage()),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFE07A5F),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 30,
+                  vertical: 14,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: const Text(
+                'Mulai Sekarang',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Leren Sedhela',
+          style: TextStyle(fontWeight: FontWeight.w600),
+        ),
+        backgroundColor: const Color(0xFFA3B18A),
+      ),
+      drawer: const LerenDrawer(), // 🧩 Drawer ditambahkan di sini
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Halo, piye kabare?',
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.w600,
+                color: Color(0xFF3E3E3E),
+                fontFamily: 'Poppins',
+                letterSpacing: 0.5,
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Santai wae, sing penting leren sedhela',
+              style: TextStyle(
+                fontSize: 16,
+                color: Color(0xFF7A7A7A),
+                fontStyle: FontStyle.italic,
+                fontFamily: 'Poppins',
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: const [
+                MoodButton(
+                  imagePath: 'assets/images/seneng.png',
+                  label: 'Seneng',
+                ),
+                MoodButton(
+                  imagePath: 'assets/images/tenang.png',
+                  label: 'Tenang',
+                ),
+                MoodButton(
+                  imagePath: 'assets/images/capek.png',
+                  label: 'Capek',
+                ),
+                MoodButton(
+                  imagePath: 'assets/images/sedih.png',
+                  label: 'Sedih',
+                ),
+              ],
+            ),
+            const Spacer(),
+            Center(
+              child: ElevatedButton.icon(
+                onPressed: () {},
+                icon: const Icon(Icons.add),
+                label: const Text('Tambah Catatan'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFE07A5F),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 14,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 30),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class MoodButton extends StatelessWidget {
+  final String imagePath;
+  final String label;
+
+  const MoodButton({super.key, required this.imagePath, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFFDAD7CD),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Image.asset(imagePath, width: 48, height: 48),
+        ),
+        const SizedBox(height: 6),
+        Text(label, style: const TextStyle(fontWeight: FontWeight.w500)),
+      ],
+    );
+  }
+}
+
+class LerenDrawer extends StatelessWidget {
+  const LerenDrawer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      child: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          const DrawerHeader(
+            decoration: BoxDecoration(color: Color(0xFFA3B18A)),
+            child: Text(
+              'Leren Sedhela 🌿',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.home),
+            title: const Text('Beranda'),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.note_add),
+            title: const Text('Catatan'),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.settings),
+            title: const Text('Pengaturan'),
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+}
